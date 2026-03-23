@@ -1,0 +1,198 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "contact us ",
+        "formDescription": "📞 Contact Us – Indian Workspace\n\nLooking for a reliable and scalable workspace solution?\nWe’re here to help you build, grow, and expand your business with ease.\n\nWhether you're a startup, SME, or an established enterprise, our team provides end-to-end workspace solutions — from virtual offices to fully managed workspaces across India.\n\n💼 Get expert guidance on:\n\nVirtual Office & GST Registration\nFully Furnished Managed Offices\nPrivate Cabins & Dedicated Desks\nMeeting & Conference Rooms\nCA & Compliance Services\n\n📍 Pan-India presence | Fast setup | Transparent pricing\n\n💬 Connect with us today and take the first step towards a smarter workspace.\n\n📞 +91 9021433234\n📧 contact@indianworkspace.com",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "phone number",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "name"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -320,
+        -64
+      ],
+      "id": "3466ca96-746a-4a6c-b3cd-5f0d0c112e3c",
+      "name": "On form submission",
+      "webhookId": "83234a0c-0a3d-4a42-b548-19cdd332c968"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "test email",
+        "emailType": "text",
+        "message": "this is a text email from pawan n8n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        128,
+        -64
+      ],
+      "id": "0b1c4c90-007f-4e5b-a3f8-f533fe3c8134",
+      "name": "Send a message",
+      "webhookId": "976fe53d-8df5-488e-a862-ece61007b92e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "NuGTA4qAahYLdscN",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "10AQUeRuqRU1z6yc0TrkDRZS8GL-II_T7Rcp_5QIpnYU",
+          "mode": "list",
+          "cachedResultName": "n8n sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10AQUeRuqRU1z6yc0TrkDRZS8GL-II_T7Rcp_5QIpnYU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10AQUeRuqRU1z6yc0TrkDRZS8GL-II_T7Rcp_5QIpnYU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.Email }}",
+            "phone number": "={{ $json['phone number'] }}",
+            "submittedAt": "={{ $json.submittedAt }}",
+            "formMode": "={{ $json.formMode }}",
+            "name": "={{ $json.name }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "phone number",
+              "displayName": "phone number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -96,
+        -64
+      ],
+      "id": "3ce378f3-48e4-468a-910d-65eed61829a4",
+      "name": "Append row to sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "DNfCiZdbx84DfseP",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row to sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row to sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ed6d8b71-1da4-454d-b34f-932c03997b34",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "649a36c62de95f033f685968400b292ce601d40b5e3a9f97a9b31ee6c3f1b424"
+  },
+  "id": "ynZLbEpWSukpW5g3",
+  "tags": []
+}
